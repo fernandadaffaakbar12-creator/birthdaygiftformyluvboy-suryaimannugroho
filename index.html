@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport"
         content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>Happy Birthday Cintaku!</title>
+    <title>Happy Birthday My Love Surya Iman Nugroho!</title>
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Outfit:wght@300;400;600&display=swap"
         rel="stylesheet">
@@ -13,17 +13,17 @@
 
 <body>
     <audio id="bg-music" loop>
-        <source src="audio/Shape-of-My-Heart.mp3" type="audio/mpeg">
+        <source src="audio/Lottie McLeod - Happy Birthday (Official Video).mp3" type="audio/mpeg">
     </audio>
 
     <div id="music-popup" class="music-popup">
         <p class="now-playing-top">Now Playing</p>
-        <img src="img/2.jpeg" alt="Album Cover" class="album-cover">
+        <img src="img/2.JPG" alt="Album Cover" class="album-cover">
         <div class="music-info">
             <div class="song-title-wrapper">
-                <p class="song-title">Shape Of My Heart</p>
+                <p class="song-title">Happy Birthday</p>
             </div>
-            <p class="artist-name">Backstreet Boys</p>
+            <p class="artist-name">Lottie McLeod</p>
         </div>
         <button id="play-pause-btn" class="play-pause-btn" onclick="toggleMusic()">
             <!-- SVG Pause Icon -->
@@ -148,7 +148,7 @@
     <div id="pin-screen" style="display: flex;" class="active">
         <div class="pin-container glass-panel">
             <h2>Enter PIN</h2>
-            <p style="margin-bottom: 2px;">passwordnya bulann + tanggal ultah kamu yaa.</p>
+            <p style="margin-bottom: 2px;">passwordnya tanggal + bulan jadian kita yaa.</p>
             <p style="margin-top: 0; font-size: 0.5rem;"> (gamungkin lupa dong)</p>
             <input type="password" id="pin-input" maxlength="4" placeholder="****" inputmode="numeric" pattern="[0-9]*">
         </div>
@@ -177,7 +177,7 @@
             <h1 class="aesthetic-font fade-in-text">Happy Birthday,<br>My Favorite Person</h1>
             <p class="aesthetic-font fade-in-text"
                 style="font-size: 1.3rem; color: #8a7200; margin-top: 10px; margin-bottom: 10px; letter-spacing: 2px;">-
-                Nabilla Putri -</p>
+                surya iman nugroho -</p>
             <img src="img/foto-pacar.png" alt="Foto Pacar" class="birthday-photo fade-in-text">
             <p class="typing-text">Hari ini jadi salah satu hari yang spesial, karena di hari ini kamu lahir dan tumbuh
                 jadi seseorang yang luar biasa.</p>
@@ -200,10 +200,195 @@
 
             <p class="fade-in-text">Aku juga berharap, ke depannya kamu selalu dikelilingi orang-orang baik yang bisa
                 bikin hari-harimu terasa lebih ringan. Semoga saat lelah, selalu ada hal kecil yang bisa mengembalikan
-                semangatmu, dan saat bahagia, ada banyak cerita yang bisa kamu bagi. Kalau suatu saat kita masih sering
-                bertukar cerita dan saling menemani di sela-sela kesibukan masing-masing, menurutku itu sudah cukup
-                menyenangkan. Pada akhirnya, aku cuma berharap kamu selalu baik-baik saja dan menemukan banyak hal yang
+                semangatmu, dan saat bahagia, ada banyak cerita yang bisa kamu bagi. Pada akhirnya, aku cuma berharap
+                kamu selalu baik-baik saja dan menemukan banyak hal yang
                 bisa membuatmu bahagia.</p>
+        </section>
+
+        <!-- Message in a Bottle Section -->
+        <section class="slide glass-panel show-on-scroll bottle-section" id="bottle-section">
+            <h2 class="aesthetic-font bottle-title">Message in a Bottle</h2>
+            <p class="bottle-subtitle" id="bottle-hint">✨ Geser tutup botolnya ke atas buat buka suratnya yaa ✨</p>
+
+            <!-- Tampilan Botol Interaktif -->
+            <div class="bottle-stage" id="bottle-stage">
+                <!-- Indikator geser ke atas -->
+                <div class="cork-swipe-guide" id="cork-swipe-guide" aria-hidden="true">
+                    <div class="swipe-arrows">
+                        <span class="swipe-arrow"></span>
+                        <span class="swipe-arrow"></span>
+                    </div>
+                    <span class="swipe-label">Geser ke atas</span>
+                </div>
+
+                <!-- Area sparkle saat tutup terbuka -->
+                <div class="bottle-pop-sparkles" id="bottle-pop-sparkles" aria-hidden="true"></div>
+
+                <!-- Wrapper Botol + Tutup -->
+                <div class="bottle-wrapper" id="bottle-wrapper">
+                    <!-- Tutup Botol (Cork) yang bisa digeser ke atas -->
+                    <div class="bottle-cork-handle" id="bottle-cork" role="slider" tabindex="0"
+                        aria-label="Geser tutup botol ke atas untuk membuka surat" aria-valuemin="0" aria-valuemax="100"
+                        aria-valuenow="0">
+                        <div class="cork-visual">
+                            <div class="cork-top"></div>
+                            <div class="cork-body">
+                                <span class="cork-grain g1"></span>
+                                <span class="cork-grain g2"></span>
+                                <span class="cork-grain g3"></span>
+                                <span class="cork-grain g4"></span>
+                                <span class="cork-grain g5"></span>
+                            </div>
+                            <div class="cork-grip-hint"></div>
+                        </div>
+                    </div>
+
+                    <!-- Gulungan Surat di Dalam Botol -->
+                    <div class="bottle-scroll" id="bottle-scroll" aria-hidden="true">
+                        <div class="scroll-roll-top"></div>
+                        <div class="scroll-paper-body">
+                            <span class="scroll-line"></span>
+                            <span class="scroll-line short"></span>
+                            <span class="scroll-line"></span>
+                            <div class="scroll-ribbon">
+                                <span class="scroll-ribbon-knot"></span>
+                            </div>
+                            <span class="scroll-line"></span>
+                            <span class="scroll-line short"></span>
+                        </div>
+                        <div class="scroll-roll-bottom"></div>
+                    </div>
+
+                    <!-- Badan Botol Kaca (SVG Crisp & Transparan) -->
+                    <svg class="bottle-svg" viewBox="0 0 220 310" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        aria-hidden="true">
+                        <defs>
+                            <linearGradient id="glassBodyGrad" x1="25" y1="60" x2="195" y2="290"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+                                <stop offset="28%" stop-color="#fff8d6" stop-opacity="0.34" />
+                                <stop offset="70%" stop-color="#ffe57f" stop-opacity="0.22" />
+                                <stop offset="100%" stop-color="#f9a825" stop-opacity="0.38" />
+                            </linearGradient>
+                            <linearGradient id="glassEdgeGrad" x1="0" y1="0" x2="220" y2="0"
+                                gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                                <stop offset="50%" stop-color="#e6a800" stop-opacity="0.45" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.8" />
+                            </linearGradient>
+                            <linearGradient id="glassShineLeft" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.8" />
+                                <stop offset="100%" stop-color="#ffffff" stop-opacity="0.05" />
+                            </linearGradient>
+                            <radialGradient id="sandGlow" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#ffe082" stop-opacity="0.75" />
+                                <stop offset="100%" stop-color="#f9a825" stop-opacity="0.25" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Bayangan lembut di bawah botol -->
+                        <ellipse cx="110" cy="296" rx="68" ry="10" fill="rgba(138, 102, 0, 0.2)" />
+
+                        <!-- Siluet utama botol -->
+                        <path
+                            d="M84 30 C84 26 136 26 136 30 L134 80 C134 98 176 112 180 148 L182 252 C182 276 164 290 140 290 L80 290 C56 290 38 276 38 252 L40 148 C44 112 86 98 86 80 Z"
+                            fill="url(#glassBodyGrad)" stroke="url(#glassEdgeGrad)" stroke-width="3" />
+
+                        <!-- Pasir emas / glitter lembut di dasar botol -->
+                        <path
+                            d="M44 252 C68 242 94 258 124 248 C148 240 166 250 176 252 C176 271 161 284 140 284 L80 284 C59 284 44 271 44 252 Z"
+                            fill="url(#sandGlow)" />
+
+                        <!-- Bintang-bintang mini di dasar botol -->
+                        <circle cx="68" cy="266" r="2.2" fill="#fffde7" opacity="0.9" />
+                        <circle cx="96" cy="272" r="1.8" fill="#ffd54f" opacity="0.9" />
+                        <circle cx="132" cy="268" r="2.4" fill="#fffde7" opacity="0.85" />
+                        <circle cx="154" cy="264" r="1.7" fill="#ffb300" opacity="0.8" />
+                        <circle cx="112" cy="260" r="1.5" fill="#ffffff" opacity="0.9" />
+
+                        <!-- Bibir / Rim leher botol -->
+                        <rect x="76" y="20" width="68" height="14" rx="7" fill="rgba(255, 253, 235, 0.72)"
+                            stroke="rgba(214, 158, 0, 0.55)" stroke-width="2.5" />
+                        <line x1="86" y1="25" x2="124" y2="25" stroke="#ffffff" stroke-width="2" stroke-linecap="round"
+                            opacity="0.85" />
+
+                        <!-- Tali rami kecil di leher botol -->
+                        <path d="M84 56 Q110 64 136 56" stroke="#c48b3b" stroke-width="3.2" stroke-linecap="round"
+                            fill="none" />
+                        <path d="M84 62 Q110 70 136 62" stroke="#a67128" stroke-width="2.6" stroke-linecap="round"
+                            fill="none" />
+                        <!-- Simpul tali + tag hati mungil -->
+                        <circle cx="110" cy="66" r="3.5" fill="#b37b2c" />
+                        <path d="M110 68 C108 77 104 82 102 87" stroke="#b37b2c" stroke-width="1.8"
+                            stroke-linecap="round" />
+                        <path d="M110 68 C113 77 118 82 121 86" stroke="#b37b2c" stroke-width="1.8"
+                            stroke-linecap="round" />
+
+                        <!-- Kilauan kaca sisi kiri -->
+                        <path d="M54 152 C52 130 68 115 80 105" stroke="url(#glassShineLeft)" stroke-width="6"
+                            stroke-linecap="round" />
+                        <path d="M52 168 L52 242" stroke="url(#glassShineLeft)" stroke-width="6" stroke-linecap="round"
+                            opacity="0.75" />
+
+                        <!-- Kilauan kaca sisi kanan -->
+                        <path d="M168 164 L168 232" stroke="#ffffff" stroke-width="3" stroke-linecap="round"
+                            opacity="0.45" />
+                    </svg>
+                </div>
+
+                <!-- Bar progress kecil saat tutup sedang ditarik -->
+                <div class="cork-pull-track" id="cork-pull-track" aria-hidden="true">
+                    <div class="cork-pull-fill" id="cork-pull-fill"></div>
+                </div>
+            </div>
+
+            <!-- Tampilan Surat Terbuka -->
+            <div class="bottle-letter-wrapper" id="bottle-letter-wrapper" aria-hidden="true">
+                <div class="bottle-letter-paper">
+                    <div class="letter-seal" aria-hidden="true">🤍</div>
+                    <p class="letter-greeting aesthetic-font">Dear, my favorite person</p>
+
+                    <div class="letter-paragraphs">
+                        <p class="letter-p">
+                            Happy birthday yaa, sayang. Honestly, aku masih suka mikir gimana beruntungnya aku bisa
+                            kenal dan sedeket ini sama kamu. Dari sekian banyak hal random yang kejadian di hidupku,
+                            ketemu kamu tuh beneran one of the best things that ever happened to me. Makasih ya udah
+                            selalu jadi kamu yang hangat, asik, dan entah gimana selalu berhasil bikin hari-hariku
+                            kerasa jauh lebih ringan.
+
+                        </p> <em>Thank you for simply being you, ya.</em> Makasih udah jadi manusia yang hangat, yang
+                        perhatian sama hal-hal kecil, dan yang selalu berusaha kuat walaupun kadang harinya lagi
+                        capek banget. <em>You might not always realize it</em> tapi cara kamu peduli, cara kamu
+                        cerita panjang lebar, sampai cara kamu senyum aja tuh selalu punya cara sendiri buat
+                        bikin hari aku jauh lebih tenang.</p>
+                        <p class="letter-p">
+
+                            Di umur kamu yang baru ini, I just want you to know that I'm really proud of you, buat semua
+                            hal yang udah kamu lewatin sampai titik ini. Kalau kadang masih ngerasa capek atau bingung,
+                            it's totally okay kok, pelan-pelan aja yaa dan jangan terlalu keras sama diri sendiri.
+                            Semoga tahun ini banyak banget hal baik yang dateng ke kamu, semua yang lagi kamu usahain
+                            dilancarin, dan kamu selalu punya alasan buat happy tiap harinya.
+                        </p>
+
+                        <p class="letter-p">
+                            Whatever comes next, aku harap kita masih bisa terus jalan bareng, masih sering ketawa
+                            bareng gara-gara hal sepele, dan saling nemenin di setiap fase yang bakal kita lewatin
+                            nanti. Makasih udah jadi orang yang sabar, tulus, dan selalu kasih effort buat kita selama
+                            ini. Once again, happy birthday my love — I'm always rooting for you, and I love you so
+                            much. 🤍
+                        </p>
+                    </div>
+
+                    <div class="letter-signoff">
+                        <span class="letter-from">with love,</span>
+                        <span class="letter-name aesthetic-font">alldara</span>
+                    </div>
+
+                    <button type="button" class="btn-close-bottle-letter" id="btn-close-bottle-letter">
+                        Simpan lagi ke botol 🍾
+                    </button>
+                </div>
+            </div>
         </section>
 
         <section class="slide photo-panel show-on-scroll">
@@ -215,32 +400,32 @@
             <div class="solar-system">
                 <div class="orbit-track">
 
-                    <div class="planet-card item1" data-caption="Nasi Goreng">
+                    <div class="planet-card item1" data-caption="Mie Gacoan">
                         <img src="img/favorite-food.jpg" alt="Food">
                         <p class="planet-caption">Your favorite food</p>
                     </div>
 
-                    <div class="planet-card item2" data-caption="Matcha Cheese Could">
+                    <div class="planet-card item2" data-caption="Biru Muda">
                         <img src="img/favorite-drink.jpg" alt="Drink">
-                        <p class="planet-caption">Your favorite drink</p>
+                        <p class="planet-caption">Your favorite color</p>
                     </div>
 
                     <div class="planet-card item3"
-                        data-embed="https://open.spotify.com/embed/track/4XYCWx98N3h7Y4FtDFmpd5?utm_source=generator&si=0de3492a8daa4257"
-                        data-caption="Purple - Olivia Rodrigo">
+                        data-embed="https://open.spotify.com/embed/track/37uQDKOul7QOmRFB6kiYyO?utm_source=generator&si=e569b7d56d384528"
+                        data-caption="Berdua Bersama - Jaz">
                         <img src="img/favorite-song.jpg" alt="Song">
                         <p class="planet-caption">Your favorite song</p>
                     </div>
 
                     <div class="planet-card item4"
-                        data-embed="https://www.youtube.com/embed/MTFIAbqQ64U?si=NU6fydGj66uReAdO"
-                        data-caption="Tangled">
+                        data-embed="https://www.youtube.com/embed/nRDkkpScTF4?si=cEHmrsQBHl6wOFWU"
+                        data-caption="MPL Indonesia">
                         <img src="img/favorite-yt.jpg" alt="Anime">
-                        <p class="planet-caption">Your favorite movie</p>
+                        <p class="planet-caption">Your favorite yt channel</p>
                     </div>
 
-                    <div class="planet-card item5" data-caption="Adrian">
-                        <img src="img/favorite-person.jpg" alt="Person">
+                    <div class="planet-card item5" data-caption="alldara">
+                        <img src="img/favorite-person.PNG" alt="Person">
                         <p class="planet-caption">Your favorite person</p>
                     </div>
 
@@ -259,27 +444,27 @@
             </h2>
             <div class="gallery-scroll">
                 <div class="scratch-card">
-                    <img src="img/1.jpeg" alt="Kenangan 1">
+                    <img src="img/1.JPG" alt="Kenangan 1">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
                 <div class="scratch-card">
-                    <img src="img/2.jpeg" alt="Kenangan 2">
+                    <img src="img/2.JPG" alt="Kenangan 2">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
                 <div class="scratch-card">
-                    <img src="img/3.jpeg" alt="Kenangan 3">
+                    <img src="img/3.JPG" alt="Kenangan 3">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
                 <div class="scratch-card">
-                    <img src="img/4.jpeg" alt="Kenangan 4">
+                    <img src="img/4.JPG" alt="Kenangan 4">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
                 <div class="scratch-card">
-                    <img src="img/5.jpeg" alt="Kenangan 5">
+                    <img src="img/5.JPG" alt="Kenangan 5">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
                 <div class="scratch-card">
-                    <img src="img/6.jpeg" alt="Kenangan 6">
+                    <img src="img/6.JPG" alt="Kenangan 6">
                     <canvas class="scratch-canvas"></canvas>
                 </div>
             </div>
@@ -291,23 +476,81 @@
             </div>
         </section>
 
+        <!-- Video Memories Section -->
+        <section class="slide glass-panel show-on-scroll video-section" id="video-section">
+
+            <div class="video-showcase">
+                <!-- Video 1: Portrait 720x1280 (9:16) -->
+                <article class="video-card video-card-portrait">
+                    <div class="video-frame video-frame-portrait">
+                        <video class="memory-video" src="video/1.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                        <button type="button" class="video-mute-btn" aria-label="Nyalakan suara video 1"
+                            aria-pressed="false">
+                            <span class="mute-icon icon-muted" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                                </svg>
+                            </span>
+                            <span class="mute-icon icon-unmuted" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                                </svg>
+                            </span>
+                            <span class="mute-btn-text">Unmute</span>
+                        </button>
+                    </div>
+                    <p class="video-caption">Every second with you is my favorite view — semoga kita selalu punya banyak
+                        momen kayak gini yaa. 🤍</p>
+                </article>
+
+                <!-- Video 2: Landscape 848x480 (~16:9) -->
+                <article class="video-card video-card-landscape">
+                    <div class="video-frame video-frame-landscape">
+                        <video class="memory-video" src="video/2.mp4" autoplay muted loop playsinline
+                            preload="metadata"></video>
+                        <button type="button" class="video-mute-btn" aria-label="Nyalakan suara video 2"
+                            aria-pressed="false">
+                            <span class="mute-icon icon-muted" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" />
+                                </svg>
+                            </span>
+                            <span class="mute-icon icon-unmuted" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                    <path
+                                        d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+                                </svg>
+                            </span>
+                            <span class="mute-btn-text">Unmute</span>
+                        </button>
+                    </div>
+                    <p class="video-caption">Thank you for all the laughs and little moments we share. Always happy
+                        whenever I'm right next to you. ✨</p>
+                </article>
+            </div>
+        </section>
+
         <section class="slide photo-panel show-on-scroll">
             <div class="polaroid-grid">
                 <div class="polaroid">
-                    <img src="img/you.jpg" alt="Foto Pribadi 1">
+                    <img src="img/you.JPG" alt="Foto Pribadi 1">
                     <p class="caption">You</p>
                 </div>
                 <div class="polaroid">
-                    <img src="img/are.jpg" alt="Foto Pribadi 2">
+                    <img src="img/are.JPG" alt="Foto Pribadi 2">
                     <p class="caption">Are</p>
                 </div>
                 <div class="polaroid">
-                    <img src="img/so.jpg" alt="Foto Pribadi 3">
-                    <p class="caption">So</p>
+                    <img src="img/so.JPG" alt="Foto Pribadi 3">
+                    <p class="caption">My</p>
                 </div>
                 <div class="polaroid">
-                    <img src="img/beautifull.jpg" alt="Foto Pribadi 4">
-                    <p class="caption">Beautiful</p>
+                    <img src="img/beautiful.JPG" alt="Foto Pribadi 4">
+                    <p class="caption">Mine</p>
                 </div>
             </div>
         </section>
@@ -320,7 +563,7 @@
                 sudah bertahan, bertumbuh, dan selalu bersinar bersamaku sejauh ini.
             </p>
 
-            <p class="typing-text" style="margin-bottom: 40px;">
+            <p class="typing-text" style="margin-bottom: 15px;">
                 Di hari spesial kamu ini, aku cuma mau bilang, semoga kamu selalu tahu kalau kamu itu berharga dan layak
                 dapetin banyak hal baik. Tetap jadi diri kamu sendiri, yang kadang nyebelin, kadang random, tapi tetap
                 jadi kamu yang aku kenal selama ini. Semoga di umur yang baru ini semuanya berjalan lebih baik buat
@@ -328,7 +571,7 @@
                 ngerasa nggak sendirian.
             </p>
 
-            <p class="typing-text" style="margin-bottom: 40px;">
+            <p class="typing-text" style="margin-bottom: 15px;">
                 Selamat bertambah usia yaa. Semoga kamu selalu punya alasan buat tersenyum, Aku akan selalu ada di sini,
                 mendukung dan mencintaimu dalam setiap fase hidupmu. Selamat bertambah usia, satu-satunya duniaku. 🤍
             </p>
@@ -336,7 +579,7 @@
             <hr style="border: 0; border-top: 1px solid rgba(230, 168, 0, 0.3); margin-bottom: 20px;">
             <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">From your sweetheart,
             </p>
-            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">Adrian</p>
+            <p class="sender-name aesthetic-font baby-pink-text" style="font-size: 2rem; margin-top: 5px;">alldara</p>
 
             <!-- Tombol Tiup Lilin -->
             <button id="btn-tiup-lilin" class="btn-tiup-lilin" onclick="bukaHalamanLilin()">🎂 Tiup Lilin</button>
@@ -363,7 +606,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">1</span>
+                                <span class="candle-digit">2</span>
                             </div>
                         </div>
                         <!-- Angka 4 -->
@@ -372,7 +615,7 @@
                                 <div class="flame-inner"></div>
                             </div>
                             <div class="candle-number-body">
-                                <span class="candle-digit">7</span>
+                                <span class="candle-digit">1</span>
                             </div>
                         </div>
                     </div>

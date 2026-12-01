@@ -2705,3 +2705,750 @@ body {
         transform: translateX(20px);
     }
 }
+
+/* =========================================
+   MESSAGE IN A BOTTLE (SURAT DI DALAM BOTOL)
+========================================= */
+.bottle-section {
+    position: relative;
+    overflow-x: hidden;
+    overflow-y: visible;
+    transition: padding 0.5s ease;
+}
+
+.bottle-title {
+    font-size: 3rem !important;
+    margin-bottom: 8px !important;
+    line-height: 1.1;
+}
+
+.bottle-subtitle {
+    font-size: 0.95rem !important;
+    color: #7a5c00 !important;
+    margin-bottom: 18px !important;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.bottle-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 46px 10px 18px;
+    max-height: 480px;
+    opacity: 1;
+    transition: max-height 0.7s cubic-bezier(0.4, 0, 0.2, 1),
+                opacity 0.5s ease,
+                padding 0.6s ease,
+                transform 0.6s ease;
+}
+
+.bottle-section.letter-opened .bottle-stage {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    transform: translateY(-20px) scale(0.92);
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Indikator geser ke atas di atas tutup botol */
+.cork-swipe-guide {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 18px;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.bottle-stage.is-dragging .cork-swipe-guide,
+.bottle-stage.is-popping .cork-swipe-guide {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+
+.swipe-arrows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+}
+
+.swipe-arrow {
+    display: block;
+    width: 12px;
+    height: 12px;
+    border-top: 2.5px solid #d49400;
+    border-left: 2.5px solid #d49400;
+    transform: rotate(45deg);
+    opacity: 0.35;
+    animation: swipeUpArrow 1.5s infinite ease-in-out;
+}
+
+.swipe-arrow:first-child {
+    animation-delay: 0.2s;
+}
+
+.swipe-arrow:last-child {
+    animation-delay: 0s;
+}
+
+@keyframes swipeUpArrow {
+    0%, 100% {
+        opacity: 0.25;
+        transform: rotate(45deg) translate(2px, 2px);
+    }
+    50% {
+        opacity: 1;
+        transform: rotate(45deg) translate(-3px, -3px);
+    }
+}
+
+.swipe-label {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #8a6400;
+    background: rgba(255, 252, 230, 0.85);
+    border: 1px solid rgba(230, 168, 0, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    box-shadow: 0 3px 10px rgba(200, 150, 0, 0.14);
+}
+
+/* Wrapper botol */
+.bottle-wrapper {
+    position: relative;
+    width: 220px;
+    height: 310px;
+    animation: bottleGentleFloat 3.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+.bottle-stage.is-dragging .bottle-wrapper,
+.bottle-stage.is-popping .bottle-wrapper {
+    animation-play-state: paused;
+}
+
+@keyframes bottleGentleFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(-0.8deg);
+    }
+    50% {
+        transform: translateY(-7px) rotate(0.8deg);
+    }
+}
+
+/* SVG Botol Kaca */
+.bottle-svg {
+    position: relative;
+    width: 220px;
+    height: 310px;
+    z-index: 4;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 22px rgba(170, 120, 0, 0.2));
+}
+
+/* Tutup Botol (Cork) - area sentuh lebar supaya mudah digeser di HP */
+.bottle-cork-handle {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    margin-left: -58px;
+    width: 116px;
+    height: 92px;
+    z-index: 3;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 10px;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    outline: none;
+}
+
+.bottle-cork-handle:active {
+    cursor: grabbing;
+}
+
+.bottle-cork-handle:focus-visible .cork-visual {
+    box-shadow: 0 0 0 3px rgba(230, 168, 0, 0.65);
+}
+
+.cork-visual {
+    position: relative;
+    width: 48px;
+    height: 50px;
+    border-radius: 10px 10px 7px 7px;
+    will-change: transform, opacity;
+    transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s ease;
+    filter: drop-shadow(0 4px 6px rgba(90, 55, 10, 0.28));
+}
+
+.bottle-stage.is-dragging .cork-visual {
+    transition: none;
+    filter: drop-shadow(0 10px 14px rgba(130, 80, 10, 0.36));
+}
+
+.cork-visual.cork-nudge {
+    animation: corkNudgeUp 0.5s ease;
+}
+
+@keyframes corkNudgeUp {
+    0%, 100% { transform: translateY(0); }
+    40% { transform: translateY(-12px) rotate(-3deg); }
+    70% { transform: translateY(-4px) rotate(2deg); }
+}
+
+.cork-visual.cork-popped {
+    transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.12s;
+    transform: translateY(-135px) translateX(26px) rotate(28deg) scale(0.88) !important;
+    opacity: 0;
+}
+
+.cork-top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at 35% 35%, #e5be8a, #c79353 70%, #a57035 100%);
+    border: 1px solid rgba(130, 82, 28, 0.45);
+    z-index: 2;
+}
+
+.cork-body {
+    position: absolute;
+    top: 6px;
+    left: 2px;
+    width: 44px;
+    height: 44px;
+    background: linear-gradient(90deg, #a87136 0%, #d4a062 32%, #c99252 68%, #966028 100%);
+    border-radius: 6px 6px 8px 8px;
+    border: 1px solid rgba(110, 66, 20, 0.45);
+    overflow: hidden;
+    clip-path: polygon(0% 0%, 100% 0%, 92% 100%, 8% 100%);
+}
+
+.cork-grain {
+    position: absolute;
+    background: rgba(92, 52, 14, 0.35);
+    border-radius: 50%;
+}
+
+.cork-grain.g1 { width: 5px; height: 2px; top: 10px; left: 8px; }
+.cork-grain.g2 { width: 7px; height: 2px; top: 18px; right: 9px; }
+.cork-grain.g3 { width: 4px; height: 2px; top: 27px; left: 14px; }
+.cork-grain.g4 { width: 6px; height: 2px; top: 34px; right: 11px; }
+.cork-grain.g5 { width: 3px; height: 3px; top: 22px; left: 7px; }
+
+.cork-grip-hint {
+    position: absolute;
+    top: 17px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 3px;
+    border-radius: 2px;
+    background: rgba(255, 245, 220, 0.55);
+    box-shadow: 0 5px 0 rgba(255, 245, 220, 0.4);
+    z-index: 3;
+}
+
+/* Gulungan surat di dalam botol */
+.bottle-scroll {
+    position: absolute;
+    top: 132px;
+    left: 50%;
+    margin-left: -26px;
+    width: 52px;
+    height: 116px;
+    z-index: 2;
+    transform: rotate(-7deg);
+    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    pointer-events: none;
+}
+
+.bottle-scroll.scroll-rising {
+    z-index: 5;
+    transform: translateY(-150px) rotate(0deg) scale(1.15) !important;
+    opacity: 0;
+}
+
+.scroll-roll-top,
+.scroll-roll-bottom {
+    width: 52px;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #d9bc82, #fff5d6 45%, #ebd29d 80%, #caa666);
+    border: 1px solid rgba(168, 126, 48, 0.55);
+    position: relative;
+    z-index: 2;
+}
+
+.scroll-roll-top {
+    margin-bottom: -5px;
+    box-shadow: inset 0 2px 3px rgba(130, 90, 20, 0.25);
+}
+
+.scroll-roll-bottom {
+    margin-top: -5px;
+}
+
+.scroll-paper-body {
+    width: 48px;
+    height: 102px;
+    margin: 0 auto;
+    background: linear-gradient(90deg, #ebd6a7 0%, #fffaf0 35%, #fff5d8 70%, #dfc288 100%);
+    border-left: 1px solid rgba(176, 134, 56, 0.45);
+    border-right: 1px solid rgba(176, 134, 56, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 8px;
+    position: relative;
+}
+
+.scroll-line {
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: rgba(155, 118, 42, 0.28);
+}
+
+.scroll-line.short {
+    width: 68%;
+    align-self: flex-start;
+}
+
+.scroll-ribbon {
+    position: relative;
+    width: calc(100% + 18px);
+    height: 9px;
+    margin: 3px 0;
+    background: linear-gradient(90deg, #d48c00, #ffd54f 50%, #c77d00);
+    border-radius: 3px;
+    box-shadow: 0 2px 4px rgba(120, 75, 0, 0.25);
+}
+
+.scroll-ribbon-knot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #ffe57f, #d48c00);
+    border: 1px solid rgba(140, 88, 0, 0.5);
+}
+
+/* Progress bar kecil saat menarik tutup */
+.cork-pull-track {
+    width: 140px;
+    height: 6px;
+    background: rgba(190, 140, 0, 0.16);
+    border-radius: 999px;
+    margin-top: 10px;
+    overflow: hidden;
+    opacity: 0;
+    transform: scaleX(0.85);
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.bottle-stage.is-dragging .cork-pull-track {
+    opacity: 1;
+    transform: scaleX(1);
+}
+
+.cork-pull-fill {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #fdd835, #f9a825, #e68900);
+    border-radius: 999px;
+    transition: width 0.04s linear;
+}
+
+/* Sparkle burst saat tutup terbuka */
+.bottle-pop-sparkles {
+    position: absolute;
+    top: 90px;
+    left: 50%;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.bottle-sparkle-particle {
+    position: absolute;
+    font-size: 16px;
+    line-height: 1;
+    user-select: none;
+    pointer-events: none;
+    animation: bottleSparkleBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes bottleSparkleBurst {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+    }
+    70% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+    }
+}
+
+/* =========================================
+   KARTU SURAT TERBUKA (PARCHMENT LETTER)
+========================================= */
+.bottle-letter-wrapper {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transform: translateY(26px) scale(0.95);
+    transition: max-height 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.65s ease 0.15s,
+                transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.bottle-section.letter-opened .bottle-letter-wrapper {
+    max-height: 2200px;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0) scale(1);
+    overflow: visible;
+}
+
+.bottle-letter-paper {
+    position: relative;
+    margin-top: 8px;
+    padding: 34px 28px 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #fffef8 0%, #fff9e5 55%, #fff2c6 100%);
+    border: 1.5px solid rgba(214, 158, 0, 0.38);
+    box-shadow:
+        0 14px 36px rgba(165, 118, 0, 0.18),
+        inset 0 0 0 8px rgba(255, 252, 238, 0.65),
+        inset 0 0 0 9.5px rgba(218, 165, 32, 0.22);
+    text-align: left;
+}
+
+.letter-seal {
+    width: 44px;
+    height: 44px;
+    margin: -52px auto 12px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ffe082, #f9a825);
+    border: 2px solid #fffdf4;
+    box-shadow: 0 5px 14px rgba(185, 128, 0, 0.32);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+}
+
+.letter-greeting {
+    font-size: 2.2rem !important;
+    color: #c88600 !important;
+    text-align: left;
+    margin-bottom: 18px !important;
+    line-height: 1.2;
+}
+
+.letter-paragraphs {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.bottle-letter-paper .letter-p {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.99rem;
+    line-height: 1.78;
+    color: #4d3900;
+    margin-bottom: 0;
+    text-align: left;
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.bottle-section.letter-opened .letter-p {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.bottle-section.letter-opened .letter-p:nth-child(1) { transition-delay: 0.25s; }
+.bottle-section.letter-opened .letter-p:nth-child(2) { transition-delay: 0.45s; }
+.bottle-section.letter-opened .letter-p:nth-child(3) { transition-delay: 0.65s; }
+.bottle-section.letter-opened .letter-p:nth-child(4) { transition-delay: 0.85s; }
+
+.letter-signoff {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(214, 158, 0, 0.38);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.letter-from {
+    font-size: 0.85rem;
+    color: #8a6a12;
+    font-style: italic;
+}
+
+.letter-name {
+    font-size: 1.95rem !important;
+    color: #d48e00 !important;
+    line-height: 1.1;
+}
+
+.btn-close-bottle-letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 22px auto 0;
+    width: 100%;
+    max-width: 240px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(214, 158, 0, 0.4);
+    background: rgba(255, 243, 196, 0.78);
+    color: #6b4e00;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.86rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-close-bottle-letter:hover {
+    background: linear-gradient(135deg, #ffe57f, #ffd54f);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 16px rgba(214, 158, 0, 0.28);
+}
+
+.btn-close-bottle-letter:active {
+    transform: scale(0.97);
+}
+
+@media (max-width: 520px) {
+    .bottle-title {
+        font-size: 2.4rem !important;
+    }
+
+    .bottle-stage {
+        padding-top: 38px;
+    }
+
+    .bottle-letter-paper {
+        padding: 30px 20px 22px;
+    }
+
+    .bottle-letter-paper .letter-p {
+        font-size: 0.93rem;
+        line-height: 1.72;
+    }
+
+    .letter-greeting {
+        font-size: 1.95rem !important;
+    }
+}
+
+/* =========================================
+   VIDEO MEMORIES SECTION (AUTOPLAY & MUTE)
+========================================= */
+.video-section {
+    padding: 36px 28px;
+}
+
+.video-section-title {
+    font-size: 3rem !important;
+    margin-bottom: 8px !important;
+    line-height: 1.1;
+}
+
+.video-section-subtitle {
+    font-size: 0.92rem !important;
+    color: #7a5c00 !important;
+    margin-bottom: 28px !important;
+}
+
+.video-showcase {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 32px;
+    width: 100%;
+}
+
+.video-card {
+    background: linear-gradient(180deg, rgba(255, 254, 245, 0.92) 0%, rgba(255, 247, 212, 0.9) 100%);
+    border: 1.5px solid rgba(230, 168, 0, 0.32);
+    border-radius: 20px;
+    padding: 14px 14px 18px;
+    box-shadow: 0 12px 30px rgba(175, 128, 0, 0.16);
+    width: 100%;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.video-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 16px 36px rgba(175, 128, 0, 0.22);
+}
+
+/* Rasio portrait 720x1280 (9:16) */
+.video-card-portrait {
+    max-width: 330px;
+}
+
+/* Rasio landscape 848x480 (~16:9) */
+.video-card-landscape {
+    max-width: 600px;
+}
+
+.video-frame {
+    position: relative;
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #1f1703;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.video-frame-portrait {
+    aspect-ratio: 9 / 16;
+}
+
+.video-frame-landscape {
+    aspect-ratio: 848 / 480;
+}
+
+.memory-video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+/* Tombol Mute / Unmute */
+.video-mute-btn {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 236, 179, 0.45);
+    background: rgba(58, 42, 0, 0.68);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: #fff9e6;
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+    transition: transform 0.2s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.video-mute-btn:hover {
+    transform: scale(1.04);
+    background: rgba(84, 60, 0, 0.82);
+}
+
+.video-mute-btn:active {
+    transform: scale(0.95);
+}
+
+.video-mute-btn .mute-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.video-mute-btn .icon-unmuted {
+    display: none;
+}
+
+.video-mute-btn.is-unmuted {
+    background: linear-gradient(135deg, #ffe082, #f9a825);
+    color: #4a3500;
+    border-color: rgba(255, 255, 255, 0.7);
+    box-shadow: 0 4px 18px rgba(249, 168, 37, 0.5);
+}
+
+.video-mute-btn.is-unmuted .icon-muted {
+    display: none;
+}
+
+.video-mute-btn.is-unmuted .icon-unmuted {
+    display: inline-flex;
+}
+
+/* Caption romantis di bawah setiap video */
+.video-card .video-caption {
+    font-family: 'Outfit', sans-serif;
+    font-size: 0.94rem;
+    line-height: 1.58;
+    color: #5a4500;
+    margin: 14px 6px 0;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .video-section {
+        padding: 28px 18px;
+    }
+
+    .video-section-title {
+        font-size: 2.35rem !important;
+    }
+
+    .video-card {
+        padding: 11px 11px 15px;
+        border-radius: 18px;
+    }
+
+    .video-card-portrait {
+        max-width: 285px;
+    }
+
+    .video-mute-btn {
+        right: 10px;
+        bottom: 10px;
+        padding: 7px 12px;
+        font-size: 0.76rem;
+    }
+
+    .video-card .video-caption {
+        font-size: 0.88rem;
+        margin-top: 12px;
+    }
+}

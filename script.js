@@ -245,7 +245,7 @@
         const pinPopupClose = document.getElementById('pin-popup-close');
 
         // DEFAULT PIN: Silakan ubah angka ini jika ingin PIN lain
-        const SECRET_PIN = "2708";
+        const SECRET_PIN = "1910";
 
         let pinAttempt = 0;
         let popupTimeout = null;
@@ -698,13 +698,16 @@ function toggleMusic() {
     if (!bgMusic) return;
 
     if (bgMusic.paused) {
+        if (typeof window.muteAllMemoryVideos === 'function') {
+            window.muteAllMemoryVideos({ resumeBgMusic: false });
+        }
         bgMusic.play().catch(console.error);
-        iconPlay.style.display = 'none';
-        iconPause.style.display = 'block';
+        if (iconPlay) iconPlay.style.display = 'none';
+        if (iconPause) iconPause.style.display = 'block';
     } else {
         bgMusic.pause();
-        iconPlay.style.display = 'block';
-        iconPause.style.display = 'none';
+        if (iconPlay) iconPlay.style.display = 'block';
+        if (iconPause) iconPause.style.display = 'none';
     }
 }
 
@@ -1338,3 +1341,405 @@ function buatConfetti() {
     // Gelombang 3: Hujan confetti lanjutan
     setTimeout(() => burstWave(40, 0), 2000);
 }
+
+// ==========================================
+// MESSAGE IN A BOTTLE (GESER TUTUP KE ATAS)
+// ==========================================
+(function initMessageInABottle() {
+    function setupBottle() {
+        const section = document.getElementById('bottle-section');
+        const stage = document.getElementById('bottle-stage');
+        const corkHandle = document.getElementById('bottle-cork');
+        const corkVisual = corkHandle ? corkHandle.querySelector('.cork-visual') : null;
+        const scrollEl = document.getElementById('bottle-scroll');
+        const pullFill = document.getElementById('cork-pull-fill');
+        const hintEl = document.getElementById('bottle-hint');
+        const sparkleHost = document.getElementById('bottle-pop-sparkles');
+        const letterWrapper = document.getElementById('bottle-letter-wrapper');
+        const closeBtn = document.getElementById('btn-close-bottle-letter');
+
+        if (!section || !stage || !corkHandle || !corkVisual || !scrollEl) return;
+
+        const DEFAULT_HINT = '✨ Geser tutup botolnya ke atas buat buka suratnya yaa ✨';
+        const OPEN_THRESHOLD = 60;
+        const INSTANT_POP_THRESHOLD = 84;
+        const MAX_PULL = 96;
+
+        let isDragging = false;
+        let activePointerId = null;
+        let startY = 0;
+        let currentPull = 0;
+        let isOpened = false;
+        let isAnimating = false;
+
+        function setPullVisuals(pull) {
+            currentPull = pull;
+            const clampedPull = Math.max(-6, Math.min(MAX_PULL, pull));
+            const progress = Math.max(0, Math.min(1, clampedPull / OPEN_THRESHOLD));
+            const wobble = clampedPull > 0 ? Math.sin(clampedPull * 0.22) * 2.4 : 0;
+
+            corkVisual.style.transform = `translateY(${-clampedPull}px) rotate(${wobble.toFixed(2)}deg)`;
+
+            const scrollLift = Math.max(0, clampedPull) * 0.16;
+            const scrollTilt = -7 + Math.max(0, clampedPull) * 0.06;
+            scrollEl.style.transform = `translateY(${-scrollLift.toFixed(1)}px) rotate(${scrollTilt.toFixed(2)}deg)`;
+
+            if (pullFill) {
+                pullFill.style.width = `${Math.round(progress * 100)}%`;
+            }
+            corkHandle.setAttribute('aria-valuenow', String(Math.round(progress * 100)));
+        }
+
+        function spawnBottleSparkles() {
+            if (!sparkleHost) return;
+            const icons = ['✨', '⭐', '🤍', '💛', '✨', '🌟'];
+            for (let i = 0; i < 14; i++) {
+                const p = document.createElement('span');
+                p.className = 'bottle-sparkle-particle';
+                p.textContent = icons[i % icons.length];
+
+                const angle = (-Math.PI * 0.88) + (Math.random() * Math.PI * 0.76);
+                const dist = 48 + Math.random() * 68;
+                const tx = Math.cos(angle) * dist;
+                const ty = Math.sin(angle) * dist - 18;
+                const rot = (Math.random() - 0.5) * 140;
+
+                p.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+                p.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+                p.style.setProperty('--rot', `${rot.toFixed(1)}deg`);
+                p.style.fontSize = `${12 + Math.random() * 9}px`;
+                p.style.animationDelay = `${(Math.random() * 0.12).toFixed(2)}s`;
+
+                sparkleHost.appendChild(p);
+                setTimeout(() => p.remove(), 1100);
+            }
+        }
+
+        function popOpenBottle() {
+            if (isOpened || isAnimating) return;
+            isOpened = true;
+            isAnimating = true;
+            isDragging = false;
+
+            if (activePointerId !== null && corkHandle.hasPointerCapture(activePointerId)) {
+                try {
+                    corkHandle.releasePointerCapture(activePointerId);
+                } catch (_) {
+                    // ignore
+                }
+            }
+            activePointerId = null;
+
+            stage.classList.remove('is-dragging');
+            stage.classList.add('is-popping');
+            corkVisual.classList.add('cork-popped');
+
+            if (pullFill) pullFill.style.width = '100%';
+            corkHandle.setAttribute('aria-valuenow', '100');
+
+            if (navigator.vibrate) {
+                navigator.vibrate(45);
+            }
+
+            spawnBottleSparkles();
+
+            if (hintEl) {
+                hintEl.textContent = '✨ Tutup botolnya terbuka... ✨';
+            }
+
+            setTimeout(() => {
+                scrollEl.classList.add('scroll-rising');
+            }, 170);
+
+            setTimeout(() => {
+                section.classList.add('letter-opened');
+                if (letterWrapper) letterWrapper.setAttribute('aria-hidden', 'false');
+                if (hintEl) {
+                    hintEl.textContent = 'Surat kecil buat kamu, baca pelan-pelan yaa 🤍';
+                }
+                isAnimating = false;
+            }, 640);
+        }
+
+        function resetCorkPosition(showMessage) {
+            stage.classList.remove('is-dragging');
+            corkVisual.style.transform = '';
+            scrollEl.style.transform = '';
+            currentPull = 0;
+
+            if (pullFill) pullFill.style.width = '0%';
+            corkHandle.setAttribute('aria-valuenow', '0');
+
+            if (showMessage && hintEl) {
+                hintEl.textContent = showMessage;
+            }
+        }
+
+        function closeBottleLetter() {
+            if (!isOpened || isAnimating) return;
+            isAnimating = true;
+
+            section.classList.remove('letter-opened');
+            if (letterWrapper) letterWrapper.setAttribute('aria-hidden', 'true');
+
+            setTimeout(() => {
+                stage.classList.remove('is-popping', 'is-dragging');
+                corkVisual.classList.remove('cork-popped', 'cork-nudge');
+                corkVisual.style.transform = '';
+                scrollEl.classList.remove('scroll-rising');
+                scrollEl.style.transform = '';
+
+                if (pullFill) pullFill.style.width = '0%';
+                corkHandle.setAttribute('aria-valuenow', '0');
+                if (hintEl) hintEl.textContent = DEFAULT_HINT;
+
+                currentPull = 0;
+                isOpened = false;
+                isAnimating = false;
+            }, 420);
+        }
+
+        function onPointerDown(e) {
+            if (isOpened || isAnimating) return;
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+            isDragging = true;
+            activePointerId = e.pointerId;
+            startY = e.clientY;
+            currentPull = 0;
+
+            corkVisual.classList.remove('cork-nudge');
+            stage.classList.add('is-dragging');
+
+            try {
+                corkHandle.setPointerCapture(e.pointerId);
+            } catch (_) {
+                // fallback if pointer capture unavailable
+            }
+            e.preventDefault();
+        }
+
+        function onPointerMove(e) {
+            if (!isDragging || e.pointerId !== activePointerId || isOpened) return;
+
+            const rawPull = startY - e.clientY;
+            let adjustedPull;
+
+            if (rawPull < 0) {
+                adjustedPull = Math.max(-6, rawPull * 0.15);
+            } else {
+                // Sedikit efek gesekan cork di awal, lalu mulus ke atas
+                adjustedPull = rawPull < 25 ? rawPull * 0.85 : 21.25 + (rawPull - 25) * 0.95;
+            }
+
+            setPullVisuals(adjustedPull);
+
+            if (adjustedPull >= INSTANT_POP_THRESHOLD) {
+                popOpenBottle();
+            }
+
+            e.preventDefault();
+        }
+
+        function onPointerEnd(e) {
+            if (!isDragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+
+            isDragging = false;
+            if (activePointerId !== null && corkHandle.hasPointerCapture(activePointerId)) {
+                try {
+                    corkHandle.releasePointerCapture(activePointerId);
+                } catch (_) {
+                    // ignore
+                }
+            }
+            activePointerId = null;
+
+            if (isOpened) return;
+
+            if (currentPull >= OPEN_THRESHOLD) {
+                popOpenBottle();
+            } else if (currentPull < 10) {
+                resetCorkPosition('Tahan lalu geser tutupnya ke atas yaa ↑');
+                corkVisual.classList.remove('cork-nudge');
+                void corkVisual.offsetWidth;
+                corkVisual.classList.add('cork-nudge');
+            } else {
+                resetCorkPosition('Sedikit lagi! Geser ke atas sampai tutupnya lepas ✨');
+            }
+        }
+
+        corkHandle.addEventListener('pointerdown', onPointerDown);
+        corkHandle.addEventListener('pointermove', onPointerMove);
+        corkHandle.addEventListener('pointerup', onPointerEnd);
+        corkHandle.addEventListener('pointercancel', onPointerEnd);
+
+        // Cegah scroll halaman saat jari menggeser tutup botol di browser mobile lama
+        corkHandle.addEventListener('touchmove', (e) => {
+            if (isDragging) e.preventDefault();
+        }, { passive: false });
+
+        // Dukungan keyboard (ArrowUp / Enter / Space)
+        corkHandle.addEventListener('keydown', (e) => {
+            if (isOpened || isAnimating) return;
+            if (e.key === 'ArrowUp' || e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                popOpenBottle();
+            }
+        });
+
+        if (closeBtn) {
+            closeBtn.addEventListener('click', closeBottleLetter);
+        }
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupBottle);
+    } else {
+        setupBottle();
+    }
+})();
+
+// ==========================================
+// VIDEO MEMORIES (AUTOPLAY MUTE & PAUSE BGM)
+// ==========================================
+(function initVideoMemories() {
+    function setupVideos() {
+        const videoCards = Array.from(document.querySelectorAll('.video-card'));
+        if (videoCards.length === 0) return;
+
+        const bgMusic = document.getElementById('bg-music');
+        const iconPlay = document.getElementById('icon-play');
+        const iconPause = document.getElementById('icon-pause');
+
+        let bgMusicPausedByVideo = false;
+
+        function syncMusicIcons(isPlaying) {
+            if (iconPlay) iconPlay.style.display = isPlaying ? 'none' : 'block';
+            if (iconPause) iconPause.style.display = isPlaying ? 'block' : 'none';
+        }
+
+        function setCardMuteUI(card, isUnmuted) {
+            const btn = card.querySelector('.video-mute-btn');
+            const btnText = btn ? btn.querySelector('.mute-btn-text') : null;
+            if (!btn) return;
+
+            btn.classList.toggle('is-unmuted', isUnmuted);
+            btn.setAttribute('aria-pressed', isUnmuted ? 'true' : 'false');
+            btn.setAttribute('aria-label', isUnmuted ? 'Matikan suara video' : 'Nyalakan suara video');
+            if (btnText) {
+                btnText.textContent = isUnmuted ? 'Mute' : 'Unmute';
+            }
+        }
+
+        function muteAllMemoryVideos(options = {}) {
+            const { resumeBgMusic = false } = options;
+
+            videoCards.forEach((card) => {
+                const video = card.querySelector('.memory-video');
+                if (video) video.muted = true;
+                setCardMuteUI(card, false);
+            });
+
+            if (resumeBgMusic && bgMusicPausedByVideo && bgMusic) {
+                bgMusic.play().then(() => {
+                    syncMusicIcons(true);
+                }).catch(() => {
+                    // ignore autoplay block
+                });
+            }
+            bgMusicPausedByVideo = false;
+        }
+
+        window.muteAllMemoryVideos = muteAllMemoryVideos;
+
+        // Pastikan video diputar otomatis (mute) saat masuk viewport
+        const playObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const video = entry.target;
+                if (entry.isIntersecting) {
+                    if (video.paused) {
+                        video.play().catch(() => { });
+                    }
+                }
+            });
+        }, { threshold: 0.2 });
+
+        videoCards.forEach((card) => {
+            const video = card.querySelector('.memory-video');
+            const frame = card.querySelector('.video-frame');
+            const btn = card.querySelector('.video-mute-btn');
+            if (!video || !btn) return;
+
+            // Default mute + autoplay + inline
+            video.muted = true;
+            video.defaultMuted = true;
+            video.playsInline = true;
+            video.loop = true;
+
+            // Sesuaikan rasio frame otomatis sesuai metadata file video
+            const applyNaturalRatio = () => {
+                if (frame && video.videoWidth > 0 && video.videoHeight > 0) {
+                    frame.style.aspectRatio = `${video.videoWidth} / ${video.videoHeight}`;
+                }
+            };
+            if (video.readyState >= 1) {
+                applyNaturalRatio();
+            } else {
+                video.addEventListener('loadedmetadata', applyNaturalRatio, { once: true });
+            }
+
+            playObserver.observe(video);
+            video.play().catch(() => { });
+
+            btn.addEventListener('click', () => {
+                const willUnmute = video.muted;
+
+                if (willUnmute) {
+                    // Mute video lain agar tidak bertabrakan suaranya
+                    videoCards.forEach((otherCard) => {
+                        if (otherCard === card) return;
+                        const otherVideo = otherCard.querySelector('.memory-video');
+                        if (otherVideo && !otherVideo.muted) {
+                            otherVideo.muted = true;
+                            setCardMuteUI(otherCard, false);
+                        }
+                    });
+
+                    // Hentikan sementara lagu website jika sedang diputar
+                    if (bgMusic && !bgMusic.paused) {
+                        bgMusic.pause();
+                        syncMusicIcons(false);
+                        bgMusicPausedByVideo = true;
+                    }
+
+                    video.muted = false;
+                    video.play().catch(() => { });
+                    setCardMuteUI(card, true);
+                } else {
+                    video.muted = true;
+                    setCardMuteUI(card, false);
+
+                    // Cek apakah masih ada video lain yang unmute
+                    const anyStillUnmuted = videoCards.some((c) => {
+                        const v = c.querySelector('.memory-video');
+                        return v && !v.muted;
+                    });
+
+                    // Lanjutkan kembali lagu website jika sebelumnya dijeda oleh video
+                    if (!anyStillUnmuted && bgMusicPausedByVideo && bgMusic) {
+                        bgMusic.play().then(() => {
+                            syncMusicIcons(true);
+                        }).catch(() => { });
+                        bgMusicPausedByVideo = false;
+                    }
+                }
+            });
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupVideos);
+    } else {
+        setupVideos();
+    }
+})();
